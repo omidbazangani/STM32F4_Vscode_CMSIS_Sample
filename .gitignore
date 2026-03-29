@@ -1,0 +1,11 @@
+build/
+*.o
+*.elf
+*.bin
+*.hex
+*.map
+
+# Downloaded CMSIS libs (managed by Docker, not source-controlled)
+Drivers/CMSIS/
+Startup/startup_stm32f407xx.s
+Core/Src/system_stm32f4xx.c

@@ -1,0 +1,50 @@
+services:
+  build:
+    build:
+      context: .devcontainer
+      dockerfile: Dockerfile
+    privileged: true
+    volumes:
+      - .:/workspace
+      - /dev/bus/usb:/dev/bus/usb
+    command: make all
+
+  clean:
+    build:
+      context: .devcontainer
+      dockerfile: Dockerfile
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - .:/workspace
+    command: make clean
+
+  flash:
+    build:
+      context: .devcontainer
+      dockerfile: Dockerfile
+    user: "${UID:-1000}:${GID:-1000}"
+    privileged: true
+    volumes:
+      - .:/workspace
+      - /dev/bus/usb:/dev/bus/usb
+    command: make flash
+
+  flash-openocd:
+    build:
+      context: .devcontainer
+      dockerfile: Dockerfile
+    user: "${UID:-1000}:${GID:-1000}"
+    privileged: true
+    volumes:
+      - .:/workspace
+      - /dev/bus/usb:/dev/bus/usb
+    command: make flash-openocd
+
+  setup:
+    build:
+      context: .devcontainer
+      dockerfile: Dockerfile
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - .:/workspace
+    command: /entrypoint.sh setup

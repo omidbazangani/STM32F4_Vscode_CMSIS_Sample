@@ -1,0 +1,39 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Docker Build",
+            "type": "shell",
+            "command": "docker compose run --rm build",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": "$gcc"
+        },
+        {
+            "label": "Docker Setup (download CMSIS)",
+            "type": "shell",
+            "command": "docker compose run --rm setup",
+            "problemMatcher": []
+        },
+        {
+            "label": "Docker Clean",
+            "type": "shell",
+            "command": "docker compose run --rm clean",
+            "problemMatcher": []
+        },
+        {
+            "label": "Docker Flash (st-flash)",
+            "type": "shell",
+            "command": "docker compose run --rm flash",
+            "problemMatcher": []
+        },
+        {
+            "label": "Docker Flash (OpenOCD)",
+            "type": "shell",
+            "command": "docker compose run --rm flash-openocd",
+            "problemMatcher": []
+        }
+    ]
+}

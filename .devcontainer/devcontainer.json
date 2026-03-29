@@ -1,0 +1,29 @@
+{
+    "name": "STM32F407 Dev Environment",
+    "dockerComposeFile": "../docker-compose.yml",
+    "service": "build",
+    "workspaceFolder": "/workspace",
+    "overrideCommand": true,
+    "shutdownAction": "stopCompose",
+    "remoteUser": "vscode",
+    "containerUser": "vscode",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-vscode.cpptools",
+                "marus25.cortex-debug"
+            ],
+            "settings": {
+                "C_Cpp.default.compilerPath": "/usr/bin/arm-none-eabi-gcc",
+                "C_Cpp.default.intelliSenseMode": "gcc-arm",
+                "terminal.integrated.defaultProfile.linux": "bash",
+                "terminal.integrated.profiles.linux": {
+                    "bash": {
+                        "path": "/bin/bash"
+                    }
+                }
+            }
+        }
+    },
+    "postCreateCommand": "/entrypoint.sh setup"
+}
